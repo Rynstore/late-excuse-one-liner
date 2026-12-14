@@ -38,6 +38,12 @@ function checkGate(text: string): void {
   if (text.includes('\n')) {
     throw new Error('Excuse must be a single line.');
   }
+  // Revision after kit check: the brief asks for a single sentence, so
+  // guard against a stray second full stop creeping into a beat.
+  const sentences = text.split(/[.!?]+/).filter((part) => part.trim().length > 0);
+  if (sentences.length !== 1) {
+    throw new Error(`Excuse must be one sentence, got ${sentences.length}.`);
+  }
 }
 
 const excuse = buildExcuse(BEATS);
